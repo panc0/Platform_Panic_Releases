@@ -378,6 +378,136 @@
       background: rgba(56, 232, 255, 0.26);
     }
 
+    /* Top 10 Global Scoreboard */
+    .leaderboard-card {
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 214, 51, 0.34);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-glow), 0 0 36px rgba(255, 214, 51, 0.08);
+      margin-bottom: 42px;
+    }
+
+    .lb-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .lb-head h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.55rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lb-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-filter {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .lb-filter.active,
+    .lb-filter:hover {
+      background: rgba(255, 214, 51, 0.16);
+      border-color: rgba(255, 214, 51, 0.55);
+      color: var(--gold);
+    }
+
+    .lb-table-wrap {
+      overflow-x: auto;
+    }
+
+    .lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .lb-table th {
+      text-align: left;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .lb-table td {
+      padding: 12px;
+      border-bottom: 1px solid rgba(120, 185, 255, 0.09);
+      vertical-align: middle;
+    }
+
+    .lb-table tbody tr:hover {
+      background: rgba(56, 232, 255, 0.05);
+    }
+
+    .rank-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #dbe8ff;
+    }
+
+    .rank-1 { background: linear-gradient(135deg, #ffe259, #ffa751); color: #1b1100; box-shadow: 0 0 14px rgba(255, 214, 51, 0.45); }
+    .rank-2 { background: linear-gradient(135deg, #eef4ff, #9db4d9); color: #0c1426; }
+    .rank-3 { background: linear-gradient(135deg, #f3a672, #b86636); color: #1c0c04; }
+
+    .lb-player {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .lb-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(147, 83, 255, 0.16);
+      border: 1px solid rgba(147, 83, 255, 0.35);
+      color: #dfd0ff;
+    }
+
+    .lb-score {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .lb-empty {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
     /* Download Panel */
     .download-card {
       background: var(--bg-panel);
@@ -779,6 +909,7 @@
       <nav class="nav-links">
         <a href="#download">Download</a>
         <a href="#gameplay">Gameplay</a>
+        <a href="#ranking">Top 10</a>
         <a href="#modos">Modos</a>
         <a href="#monstros">Monstros</a>
         <a href="#instalar">Instalar</a>
@@ -875,6 +1006,37 @@
         <div id="video-fallback-caption" class="video-fallback-caption" style="display:none;">
           Arte Oficial • Vídeo de gameplay em breve!
         </div>
+      </div>
+    </section>
+
+    <section id="ranking" class="leaderboard-card">
+      <div class="lb-head">
+        <h2>🏆 Top 10 Global — Melhores Jogadores</h2>
+        <div class="lb-controls">
+          <button class="lb-filter active" data-mode="all" type="button">Todos</button>
+          <button class="lb-filter" data-mode="every_man_for_himself" type="button">Esteira</button>
+          <button class="lb-filter" data-mode="classic" type="button">Clássico</button>
+          <button class="lb-filter" data-mode="pve" type="button">PvE</button>
+          <button class="lb-filter" data-mode="infection" type="button">Infecção</button>
+          <button id="lb-refresh-btn" class="copy-btn" type="button">↻ Atualizar</button>
+        </div>
+      </div>
+      <div class="lb-table-wrap">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Jogador</th>
+              <th>Personagem</th>
+              <th>Modo</th>
+              <th>Tempo</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody id="lb-body">
+            <tr><td colspan="6" class="lb-empty">Carregando ranking global...</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -994,6 +1156,110 @@
     // Opcional: se preferir usar um vídeo no YouTube em vez de subir assets/gameplay.mp4,
     // cole o link embed aqui (ex.: 'https://www.youtube.com/embed/SEU_ID_AQUI')
     const YOUTUBE_EMBED_URL = '';
+
+    // URL do Firebase Realtime Database conectada ao Ranking Top 10 Global
+    const LEADERBOARD_URL = 'https://platformpanic-52ca1-default-rtdb.firebaseio.com/scores.json';
+
+    const MODE_LABELS = {
+      classic: 'Clássico',
+      every_man_for_himself: 'Esteira',
+      pve: 'PvE IA',
+      infection: 'Infecção',
+      king_of_the_hill: 'Rei da Plat.'
+    };
+
+    let cachedLeaderboardEntries = [];
+    let activeLeaderboardMode = 'all';
+
+    function formatTimeSec(sec) {
+      const s = Math.max(0, Math.round(Number(sec) || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById('lb-body');
+      if (!LEADERBOARD_URL || LEADERBOARD_URL.trim() === '') {
+        tbody.innerHTML = '<tr><td colspan="6" class="lb-empty">🏆 Ranking Global pronto! Ao final de cada partida os jogadores podem clicar em <strong>ENVIAR SCORE AO SITE</strong> — basta conectar a URL gratuita do Firebase em <code>leaderboard_config.cfg</code> e <code>index.html</code>.</td></tr>';
+        return;
+      }
+
+      const filtered = activeLeaderboardMode === 'all'
+        ? cachedLeaderboardEntries
+        : cachedLeaderboardEntries.filter(e => e.mode === activeLeaderboardMode);
+
+      // Mantém o melhor score de cada jogador no filtro atual
+      const bestByPlayer = new Map();
+      for (const entry of filtered) {
+        const key = (entry.player_name || 'Player').trim().toLowerCase();
+        const prev = bestByPlayer.get(key);
+        if (!prev || (entry.score || 0) > (prev.score || 0)) {
+          bestByPlayer.set(key, entry);
+        }
+      }
+
+      const top10 = Array.from(bestByPlayer.values())
+        .sort((a, b) => (b.score || 0) - (a.score || 0) || (b.survival_seconds || 0) - (a.survival_seconds || 0))
+        .slice(0, 10);
+
+      if (top10.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="lb-empty">Nenhum score enviado ainda neste modo. Seja o primeiro a entrar no Top 10!</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = top10.map((item, idx) => {
+        const rank = idx + 1;
+        const rankClass = rank <= 3 ? `rank-${rank}` : '';
+        const rankIcon = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+        const modeName = MODE_LABELS[item.mode] || item.mode || 'Clássico';
+        return `
+          <tr>
+            <td><span class="rank-badge ${rankClass}">${rankIcon}</span></td>
+            <td class="lb-player">${escapeHtml(item.player_name)}</td>
+            <td>${escapeHtml(item.character || 'Runy')}</td>
+            <td><span class="lb-pill">${escapeHtml(modeName)}</span></td>
+            <td>${formatTimeSec(item.survival_seconds)}</td>
+            <td class="lb-score">${Number(item.score || 0).toLocaleString('pt-BR')} pts</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function loadLeaderboard() {
+      const tbody = document.getElementById('lb-body');
+      if (!LEADERBOARD_URL || LEADERBOARD_URL.trim() === '') {
+        renderLeaderboard();
+        return;
+      }
+      tbody.innerHTML = '<tr><td colspan="6" class="lb-empty">Atualizando Top 10...</td></tr>';
+      try {
+        const res = await fetch(LEADERBOARD_URL);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        cachedLeaderboardEntries = data && typeof data === 'object' ? Object.values(data).filter(Boolean) : [];
+        renderLeaderboard();
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="6" class="lb-empty">Não foi possível carregar o ranking agora. Tente novamente em instantes.</td></tr>';
+      }
+    }
+
+    document.querySelectorAll('.lb-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lb-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeLeaderboardMode = btn.dataset.mode || 'all';
+        renderLeaderboard();
+      });
+    });
+
+    document.getElementById('lb-refresh-btn').addEventListener('click', loadLeaderboard);
 
     function setupGameplayVideo() {
       const frame = document.getElementById('video-frame');
@@ -1212,6 +1478,7 @@
     applyOSHighlight();
     setupGameplayVideo();
     loadLatestRelease();
+    loadLeaderboard();
   </script>
 </body>
 </html>
