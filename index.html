@@ -1028,6 +1028,8 @@
         <h2>🏆 Top 10 Global — Melhores Jogadores</h2>
         <div class="lb-controls">
           <button class="lb-filter active" data-mode="all" type="button">Todos</button>
+          <button class="lb-filter" data-mode="team_battle" type="button">Times 4×4</button>
+          <button class="lb-filter" data-mode="hide_and_extract" type="button">Extração</button>
           <button class="lb-filter" data-mode="every_man_for_himself" type="button">Esteira</button>
           <button class="lb-filter" data-mode="classic" type="button">Clássico</button>
           <button class="lb-filter" data-mode="pve" type="button">PvE</button>
@@ -1061,6 +1063,16 @@
       </div>
       <div class="cards-grid">
         <article class="feature-card">
+          <span class="card-emoji">⚔️</span>
+          <h3>Batalha de Times (4×4)</h3>
+          <p>Time Azul vs Time Vermelho com escolha de times pelo Host e preenchimento opcional de Bots IA! Atire energia com G, empurre inimigos com Dash, renasça em 10s e carregue seu Ultimate (Q) para disparar poderes aleatórios de Monstros!</p>
+        </article>
+        <article class="feature-card">
+          <span class="card-emoji">🔦</span>
+          <h3>Pique-Esconde (Extração Dark)</h3>
+          <p>Clima sombrio com trilha 8-bit de suspense, múltiplos andares com escadarias e Fog of War no minimapa! Busque Artefatos e entregue na Sala Segura, esconda-se dos Monstros IA com H e ganhe moedas a cada vitória.</p>
+        </article>
+        <article class="feature-card">
           <span class="card-emoji">🏃</span>
           <h3>Clássico (Sobrevivência)</h3>
           <p>Humanos correm, dão dash aéreo sobre buracos e coletam power-ups enquanto a arena encolhe e o Monstro tenta derrubar todo mundo.</p>
@@ -1077,8 +1089,8 @@
         </article>
         <article class="feature-card">
           <span class="card-emoji">🧟</span>
-          <h3>Infecção &amp; Modo Misto</h3>
-          <p>Na Infecção, humanos derrubados voltam como Mini-Monstros caçadores. No Modo Misto e Torneio, cada rodada sorteia um modo diferente com Pódio 3D!</p>
+          <h3>Infecção, Modo Misto &amp; Chat de Voz</h3>
+          <p>Humanos viram Mini-Monstros na Infecção, Modo Misto sorteia modos por rodada com Pódio 3D — tudo com Chat de Voz integrado no Lobby e na partida!</p>
         </article>
       </div>
     </section>
@@ -1163,8 +1175,11 @@
       <div class="key-grid">
         <div class="key-item"><kbd>W A S D</kbd><span class="key-desc">Mover (ou Analógico Esquerdo 360°)</span></div>
         <div class="key-item"><kbd>SHIFT / RB</kbd><span class="key-desc">Dash aéreo (Humano) / Correr (Monstro)</span></div>
-        <div class="key-item"><kbd>G / X / LT</kbd><span class="key-desc">Poder do Monstro / Onda de Choque</span></div>
-        <div class="key-item"><kbd>ESPAÇO / A</kbd><span class="key-desc">Pulo / Pulo Duplo (com Power-Up)</span></div>
+        <div class="key-item"><kbd>G / X / LT</kbd><span class="key-desc">Atirar (4×4) / Poder do Monstro / Onda de Choque</span></div>
+        <div class="key-item"><kbd>Q / Y</kbd><span class="key-desc">Ultimate de Monstro em 100% (Batalha de Times 4×4)</span></div>
+        <div class="key-item"><kbd>H / L3</kbd><span class="key-desc">Esconder dos Monstros (Pique-Esconde Dark)</span></div>
+        <div class="key-item"><kbd>ESPAÇO / A</kbd><span class="key-desc">Pulo / Subir degraus (Extração) / Pulo Duplo</span></div>
+        <div class="key-item"><kbd>CTRL ESQ. / LB</kbd><span class="key-desc">Chat de Voz Push-to-Talk (ou Mic Aberto no Lobby)</span></div>
         <div class="key-item"><kbd>1-4 / D-Pad</kbd><span class="key-desc">Emotes rápidos com animação</span></div>
         <div class="key-item"><kbd>F11 / Start</kbd><span class="key-desc">Tela Cheia (F11) / Pausar (ESC ou Start)</span></div>
       </div>
@@ -1189,6 +1204,8 @@
 
     const MODE_LABELS = {
       classic: 'Clássico',
+      team_battle: 'Times 4×4',
+      hide_and_extract: 'Extração Dark',
       every_man_for_himself: 'Esteira',
       pve: 'PvE IA',
       infection: 'Infecção',
