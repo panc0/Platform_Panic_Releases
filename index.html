@@ -1151,7 +1151,7 @@
 
   <script>
     const REPO = 'panc0/Platform_Panic_Releases';
-    const API_URL = `https://api.github.com/repos/${REPO}/releases/latest`;
+    const API_URL = `https://api.github.com/repos/${REPO}/releases?per_page=10`;
     const RELEASES_PAGE = `https://github.com/${REPO}/releases`;
     // Opcional: se preferir usar um vídeo no YouTube em vez de subir assets/gameplay.mp4,
     // cole o link embed aqui (ex.: 'https://www.youtube.com/embed/SEU_ID_AQUI')
@@ -1350,7 +1350,15 @@
           throw new Error(`HTTP ${res.status}`);
         }
 
-        const release = await res.json();
+        const releasesList = await res.json();
+        const publishedReleases = Array.isArray(releasesList)
+          ? releasesList.filter(r => !r.draft && !r.prerelease)
+          : [];
+        if (publishedReleases.length === 0) {
+          throw new Error('No published releases');
+        }
+
+        const release = publishedReleases[0];
         const tag = release.tag_name || release.name || 'Última versão';
         const published = release.published_at
           ? new Date(release.published_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' })
@@ -1359,20 +1367,47 @@
         navVersion.textContent = tag;
         releaseMeta.textContent = published ? `Versão ${tag} • Publicada em ${published}` : `Versão ${tag}`;
 
-        const assets = Array.isArray(release.assets) ? release.assets : [];
-
-        const winAsset = assets.find(a => /win|windows/i.test(a.name) && /\.(zip|exe|7z)$/i.test(a.name))
+        const findWinAsset = (assets) =>
+          assets.find(a => /win|windows/i.test(a.name) && /\.(zip|exe|7z)$/i.test(a.name))
           || assets.find(a => /\.zip$/i.test(a.name) && !/linux|mac|osx/i.test(a.name));
 
-        const linuxAsset = assets.find(a => /linux/i.test(a.name) && /\.(zip|tar\.gz|tgz|appimage|x86_64|7z)$/i.test(a.name))
+        const findLinuxAsset = (assets) =>
+          assets.find(a => /linux/i.test(a.name) && /\.(zip|tar\.gz|tgz|appimage|x86_64|7z)$/i.test(a.name))
           || assets.find(a => /\.(tar\.gz|appimage|x86_64)$/i.test(a.name));
 
-        const pckAsset = assets.find(a => /\.pck$/i.test(a.name));
+        // Procura o .pck mais recente na release atual e os instaladores .zip na release atual OU na última anterior que os tenha!
+        const latestAssets = Array.isArray(release.assets) ? release.assets : [];
+        const pckAsset = latestAssets.find(a => /\.pck$/i.test(a.name));
+
+        let winAsset = null;
+        let winFromTag = tag;
+        let linuxAsset = null;
+        let linuxFromTag = tag;
+
+        for (const rel of publishedReleases) {
+          const relAssets = Array.isArray(rel.assets) ? rel.assets : [];
+          if (!winAsset) {
+            const foundWin = findWinAsset(relAssets);
+            if (foundWin) {
+              winAsset = foundWin;
+              winFromTag = rel.tag_name || tag;
+            }
+          }
+          if (!linuxAsset) {
+            const foundLinux = findLinuxAsset(relAssets);
+            if (foundLinux) {
+              linuxAsset = foundLinux;
+              linuxFromTag = rel.tag_name || tag;
+            }
+          }
+          if (winAsset && linuxAsset) break;
+        }
 
         if (winAsset) {
           winBtn.href = winAsset.browser_download_url;
           winBtn.classList.remove('disabled');
-          winSub.textContent = `${winAsset.name} • ${formatBytes(winAsset.size)}`;
+          const autoNote = (winFromTag !== tag && pckAsset) ? ` • auto-atualiza p/ ${tag}` : '';
+          winSub.textContent = `${winAsset.name} • ${formatBytes(winAsset.size)}${autoNote}`;
         } else {
           winBtn.href = release.html_url || RELEASES_PAGE;
           winBtn.classList.remove('disabled');
@@ -1382,7 +1417,8 @@
         if (linuxAsset) {
           linuxBtn.href = linuxAsset.browser_download_url;
           linuxBtn.classList.remove('disabled');
-          linuxSub.textContent = `${linuxAsset.name} • ${formatBytes(linuxAsset.size)}`;
+          const autoNote = (linuxFromTag !== tag && pckAsset) ? ` • auto-atualiza p/ ${tag}` : '';
+          linuxSub.textContent = `${linuxAsset.name} • ${formatBytes(linuxAsset.size)}${autoNote}`;
         } else {
           linuxBtn.href = release.html_url || RELEASES_PAGE;
           linuxBtn.classList.remove('disabled');
@@ -1390,7 +1426,7 @@
         }
 
         if (pckAsset) {
-          pckStatus.textContent = `✓ Auto-Update ativo (${pckAsset.name} • ${formatBytes(pckAsset.size)}) — jogadores antigos atualizam sozinhos!`;
+          pckStatus.textContent = `✓ Auto-Update ativo (${tag} • ${formatBytes(pckAsset.size)}) — quem já tem o jogo atualiza sozinho ao abrir!`;
         }
 
         if (release.body && release.body.trim().length > 0) {
