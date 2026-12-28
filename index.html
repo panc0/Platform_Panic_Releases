@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Platform Panic — Download Oficial (Windows &amp; Linux)</title>
-  <meta name="description" content="Baixe Platform Panic grátis para Windows e Linux! Jogo multiplayer party-survival 3D com cross-play online, monstros únicos, esteira infinita, bots IA e atualizações automáticas." />
+  <title>Platform Panic — Download Oficial (Windows, Linux &amp; macOS)</title>
+  <meta name="description" content="Baixe Platform Panic grátis para Windows, Linux e macOS! Jogo multiplayer party-survival 3D com cross-play online, monstros únicos, esteira infinita, bots IA, suporte a controle e atualizações automáticas." />
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -926,7 +926,7 @@
       <section class="hero">
         <img class="hero-logo" src="assets/logo.png" alt="Platform Panic Logo" onerror="this.style.display='none';" />
         <div class="hero-badges">
-          <span class="badge highlight">Cross-Play Windows ↔ Linux</span>
+          <span class="badge highlight">Cross-Play Windows ↔ Linux ↔ macOS</span>
           <span class="badge">Online (Código de Sala) &amp; LAN</span>
           <span class="badge auto">Auto-Update Integrado</span>
         </div>
@@ -974,6 +974,20 @@
           <div class="dl-info">
             <div class="dl-title">Download para Linux</div>
             <div id="linux-sub" class="dl-sub">Verificando arquivo Linux x86_64...</div>
+          </div>
+          <span class="dl-arrow">↓</span>
+        </a>
+
+        <a id="btn-macos" class="dl-btn disabled" href="https://github.com/panc0/Platform_Panic_Releases/releases" target="_blank" rel="noopener">
+          <span class="rec-tag">Recomendado</span>
+          <div class="os-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#e8f1ff">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+            </svg>
+          </div>
+          <div class="dl-info">
+            <div class="dl-title">Download para macOS</div>
+            <div id="macos-sub" class="dl-sub">Verificando arquivo macOS Universal...</div>
           </div>
           <span class="dl-arrow">↓</span>
         </a>
@@ -1125,6 +1139,19 @@
             <button id="copy-linux-btn" class="copy-btn" type="button">Copiar</button>
           </div>
         </div>
+
+        <div class="panel">
+          <h3>🍎 macOS (Intel &amp; Apple Silicon)</h3>
+          <ol class="step-list">
+            <li><span class="step-num">1</span><span>Baixe o arquivo <strong>.zip de macOS</strong> e descompacte o <code>Platform_Panic.app</code>.</span></li>
+            <li><span class="step-num">2</span><span>Na primeira vez, como é um jogo indie sem assinatura paga da Apple, libere o Gatekeeper no Terminal (uma única vez):</span></li>
+            <li><span class="step-num">3</span><span>Abra <code>Platform_Panic.app</code> normalmente — cross-play com Windows/Linux e auto-update funcionam direto!</span></li>
+          </ol>
+          <div class="code-copy">
+            <code id="macos-cmd">xattr -cr Platform_Panic.app</code>
+            <button id="copy-macos-btn" class="copy-btn" type="button">Copiar</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1134,12 +1161,12 @@
         <h2>Controles Padrão</h2>
       </div>
       <div class="key-grid">
-        <div class="key-item"><kbd>W A S D</kbd><span class="key-desc">Mover personagem / Câmera livre</span></div>
-        <div class="key-item"><kbd>SHIFT</kbd><span class="key-desc">Dash aéreo (Humano) / Correr (Monstro)</span></div>
-        <div class="key-item"><kbd>G</kbd><span class="key-desc">Poder do Monstro / Onda de Choque</span></div>
-        <div class="key-item"><kbd>ESPAÇO</kbd><span class="key-desc">Pulo / Pulo Duplo (com Power-Up)</span></div>
-        <div class="key-item"><kbd>1 - 4</kbd><span class="key-desc">Emotes rápidos com animação</span></div>
-        <div class="key-item"><kbd>ESC</kbd><span class="key-desc">Pausar / Voltar ao Lobby (Host)</span></div>
+        <div class="key-item"><kbd>W A S D</kbd><span class="key-desc">Mover (ou Analógico Esquerdo 360°)</span></div>
+        <div class="key-item"><kbd>SHIFT / RB</kbd><span class="key-desc">Dash aéreo (Humano) / Correr (Monstro)</span></div>
+        <div class="key-item"><kbd>G / X / LT</kbd><span class="key-desc">Poder do Monstro / Onda de Choque</span></div>
+        <div class="key-item"><kbd>ESPAÇO / A</kbd><span class="key-desc">Pulo / Pulo Duplo (com Power-Up)</span></div>
+        <div class="key-item"><kbd>1-4 / D-Pad</kbd><span class="key-desc">Emotes rápidos com animação</span></div>
+        <div class="key-item"><kbd>F11 / Start</kbd><span class="key-desc">Tela Cheia (F11) / Pausar (ESC ou Start)</span></div>
       </div>
     </section>
 
@@ -1314,6 +1341,7 @@
     function detectOS() {
       const ua = (navigator.userAgent || '').toLowerCase();
       const platform = (navigator.platform || '').toLowerCase();
+      if (ua.includes('mac') || platform.includes('mac')) return 'macos';
       if (ua.includes('win') || platform.includes('win')) return 'windows';
       if (ua.includes('linux') || platform.includes('linux')) return 'linux';
       return 'windows';
@@ -1323,7 +1351,10 @@
       const os = detectOS();
       const winBtn = document.getElementById('btn-windows');
       const linuxBtn = document.getElementById('btn-linux');
-      if (os === 'linux') {
+      const macBtn = document.getElementById('btn-macos');
+      if (os === 'macos') {
+        macBtn.classList.add('recommended');
+      } else if (os === 'linux') {
         linuxBtn.classList.add('recommended');
       } else {
         winBtn.classList.add('recommended');
@@ -1335,8 +1366,10 @@
       const releaseMeta = document.getElementById('release-meta');
       const winBtn = document.getElementById('btn-windows');
       const linuxBtn = document.getElementById('btn-linux');
+      const macBtn = document.getElementById('btn-macos');
       const winSub = document.getElementById('win-sub');
       const linuxSub = document.getElementById('linux-sub');
+      const macSub = document.getElementById('macos-sub');
       const notesBox = document.getElementById('notes-box');
       const notesContent = document.getElementById('notes-content');
       const pckStatus = document.getElementById('pck-status');
@@ -1369,11 +1402,15 @@
 
         const findWinAsset = (assets) =>
           assets.find(a => /win|windows/i.test(a.name) && /\.(zip|exe|7z)$/i.test(a.name))
-          || assets.find(a => /\.zip$/i.test(a.name) && !/linux|mac|osx/i.test(a.name));
+          || assets.find(a => /\.zip$/i.test(a.name) && !/linux|mac|macos|osx|darwin/i.test(a.name));
 
         const findLinuxAsset = (assets) =>
           assets.find(a => /linux/i.test(a.name) && /\.(zip|tar\.gz|tgz|appimage|x86_64|7z)$/i.test(a.name))
           || assets.find(a => /\.(tar\.gz|appimage|x86_64)$/i.test(a.name));
+
+        const findMacAsset = (assets) =>
+          assets.find(a => /mac|macos|osx|darwin/i.test(a.name) && /\.(zip|dmg|pkg|tar\.gz)$/i.test(a.name))
+          || assets.find(a => /\.dmg$/i.test(a.name));
 
         // Procura o .pck mais recente na release atual e os instaladores .zip na release atual OU na última anterior que os tenha!
         const latestAssets = Array.isArray(release.assets) ? release.assets : [];
@@ -1383,6 +1420,8 @@
         let winFromTag = tag;
         let linuxAsset = null;
         let linuxFromTag = tag;
+        let macAsset = null;
+        let macFromTag = tag;
 
         for (const rel of publishedReleases) {
           const relAssets = Array.isArray(rel.assets) ? rel.assets : [];
@@ -1400,7 +1439,14 @@
               linuxFromTag = rel.tag_name || tag;
             }
           }
-          if (winAsset && linuxAsset) break;
+          if (!macAsset) {
+            const foundMac = findMacAsset(relAssets);
+            if (foundMac) {
+              macAsset = foundMac;
+              macFromTag = rel.tag_name || tag;
+            }
+          }
+          if (winAsset && linuxAsset && macAsset) break;
         }
 
         if (winAsset) {
@@ -1425,6 +1471,17 @@
           linuxSub.textContent = 'Abrir página de Releases (Linux)';
         }
 
+        if (macAsset) {
+          macBtn.href = macAsset.browser_download_url;
+          macBtn.classList.remove('disabled');
+          const autoNote = (macFromTag !== tag && pckAsset) ? ` • auto-atualiza p/ ${tag}` : '';
+          macSub.textContent = `${macAsset.name} • ${formatBytes(macAsset.size)}${autoNote}`;
+        } else {
+          macBtn.href = release.html_url || RELEASES_PAGE;
+          macBtn.classList.remove('disabled');
+          macSub.textContent = 'Abrir página de Releases (macOS)';
+        }
+
         if (pckAsset) {
           pckStatus.textContent = `✓ Auto-Update ativo (${tag} • ${formatBytes(pckAsset.size)}) — quem já tem o jogo atualiza sozinho ao abrir!`;
         }
@@ -1438,25 +1495,33 @@
         releaseMeta.textContent = 'Nenhuma release publicada ainda — publique a primeira versão no GitHub Releases!';
         winBtn.href = RELEASES_PAGE;
         linuxBtn.href = RELEASES_PAGE;
+        macBtn.href = RELEASES_PAGE;
         winBtn.classList.remove('disabled');
         linuxBtn.classList.remove('disabled');
+        macBtn.classList.remove('disabled');
         winSub.textContent = 'Ver página de Releases no GitHub';
         linuxSub.textContent = 'Ver página de Releases no GitHub';
+        macSub.textContent = 'Ver página de Releases no GitHub';
       }
     }
 
-    // Copy Linux command button
-    document.getElementById('copy-linux-btn').addEventListener('click', async () => {
-      const cmd = document.getElementById('linux-cmd').textContent;
-      const btn = document.getElementById('copy-linux-btn');
-      try {
-        await navigator.clipboard.writeText(cmd);
-        btn.textContent = 'Copiado!';
-        setTimeout(() => { btn.textContent = 'Copiar'; }, 1800);
-      } catch {
-        btn.textContent = 'Selecione o texto';
-      }
-    });
+    function wireCopyButton(btnId, codeId) {
+      const btn = document.getElementById(btnId);
+      const codeEl = document.getElementById(codeId);
+      if (!btn || !codeEl) return;
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(codeEl.textContent);
+          btn.textContent = 'Copiado!';
+          setTimeout(() => { btn.textContent = 'Copiar'; }, 1800);
+        } catch {
+          btn.textContent = 'Selecione o texto';
+        }
+      });
+    }
+
+    wireCopyButton('copy-linux-btn', 'linux-cmd');
+    wireCopyButton('copy-macos-btn', 'macos-cmd');
 
     // Subtle glowing floating platforms canvas background
     (function initArenaCanvas() {
