@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Platform Panic — Download Oficial (Windows &amp; Linux)</title>
   <meta name="description" content="Baixe Platform Panic grátis para Windows e Linux! Jogo multiplayer party-survival 3D com cross-play online, monstros únicos, esteira infinita, bots IA e atualizações automáticas." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -152,10 +153,62 @@
       50% { transform: scale(1.35); opacity: 0.65; }
     }
 
-    /* Hero */
+    .brand-logo-img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(56, 232, 255, 0.35));
+    }
+
+    /* Hero with Splash Art & Official Logo */
+    .hero-banner {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(120, 195, 255, 0.32);
+      box-shadow: var(--shadow-glow), 0 0 60px rgba(147, 83, 255, 0.16);
+      margin-bottom: 32px;
+      background: #0c1229;
+    }
+
+    .hero-splash-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.03);
+      filter: saturate(1.12) brightness(0.72);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(10, 16, 40, 0.25) 0%, rgba(7, 11, 26, 0.84) 78%),
+        linear-gradient(180deg, rgba(7, 11, 26, 0.38) 0%, rgba(7, 11, 26, 0.65) 58%, rgba(7, 11, 26, 0.96) 100%);
+    }
+
     .hero {
+      position: relative;
+      z-index: 2;
       text-align: center;
-      padding: 28px 18px 34px;
+      padding: 46px 24px 44px;
+    }
+
+    .hero-logo {
+      display: block;
+      margin: 0 auto 18px;
+      max-width: min(440px, 82%);
+      height: auto;
+      filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 26px rgba(56, 232, 255, 0.28));
+      animation: logoFloat 4.2s ease-in-out infinite;
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
     }
 
     .hero-badges {
@@ -163,7 +216,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .badge {
@@ -171,40 +224,158 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-soft);
-      color: #dbe8ff;
+      background: rgba(8, 14, 34, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e8f1ff;
+      backdrop-filter: blur(8px);
     }
 
     .badge.highlight {
-      background: rgba(147, 83, 255, 0.16);
-      border-color: rgba(147, 83, 255, 0.45);
-      color: #dfd0ff;
+      background: rgba(147, 83, 255, 0.28);
+      border-color: rgba(173, 122, 255, 0.6);
+      color: #f0e6ff;
     }
 
     .badge.auto {
-      background: rgba(56, 242, 140, 0.12);
-      border-color: rgba(56, 242, 140, 0.4);
-      color: var(--green);
+      background: rgba(20, 92, 58, 0.55);
+      border-color: rgba(56, 242, 140, 0.55);
+      color: #6cffae;
     }
 
     .hero h1 {
       font-family: 'Fredoka', sans-serif;
-      font-size: clamp(2.6rem, 6vw, 4.4rem);
-      line-height: 1.05;
-      margin-bottom: 18px;
-      background: linear-gradient(120deg, #ffffff 10%, var(--cyan) 55%, #b98aff 100%);
+      font-size: clamp(1.9rem, 4.2vw, 3.05rem);
+      line-height: 1.1;
+      margin-bottom: 14px;
+      background: linear-gradient(120deg, #ffffff 12%, var(--cyan) 60%, #d4b3ff 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      text-shadow: 0 12px 45px rgba(56, 232, 255, 0.18);
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
     .hero p {
-      max-width: 680px;
-      margin: 0 auto 34px;
-      font-size: 1.08rem;
-      color: var(--text-muted);
+      max-width: 670px;
+      margin: 0 auto 24px;
+      font-size: 1.04rem;
+      color: #dce7ff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .hero-cta.primary {
+      background: linear-gradient(135deg, var(--cyan), #62a9ff);
+      color: #051126;
+      box-shadow: 0 10px 28px rgba(56, 232, 255, 0.35);
+    }
+
+    .hero-cta.secondary {
+      background: rgba(12, 19, 44, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f3f7ff;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Gameplay Video Showcase */
+    .media-showcase {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-glow);
+      margin-bottom: 42px;
+    }
+
+    .media-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .media-head h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #060a18;
+      border: 1.5px solid rgba(56, 232, 255, 0.32);
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .video-frame video,
+    .video-frame iframe,
+    .video-frame img.fallback-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+    }
+
+    .video-fallback-caption {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(6, 10, 24, 0.82);
+      border: 1px solid var(--border-bright);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cyan);
+      backdrop-filter: blur(8px);
+    }
+
+    .mute-toggle {
+      background: rgba(56, 232, 255, 0.14);
+      border: 1px solid rgba(56, 232, 255, 0.42);
+      color: var(--cyan);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mute-toggle:hover {
+      background: rgba(56, 232, 255, 0.26);
     }
 
     /* Download Panel */
@@ -601,15 +772,16 @@
   <div class="page-wrap">
     <header class="topbar">
       <a class="brand" href="#">
-        <div class="brand-icon">PP</div>
+        <img class="brand-logo-img" src="assets/logo.png" alt="Platform Panic" onerror="this.style.display='none';document.getElementById('brand-fallback').style.display='grid';" />
+        <div id="brand-fallback" class="brand-icon" style="display:none;">PP</div>
         <span class="brand-name">Platform Panic</span>
       </a>
       <nav class="nav-links">
         <a href="#download">Download</a>
+        <a href="#gameplay">Gameplay</a>
         <a href="#modos">Modos</a>
         <a href="#monstros">Monstros</a>
-        <a href="#instalar">Como Instalar</a>
-        <a href="#controles">Controles</a>
+        <a href="#instalar">Instalar</a>
       </nav>
       <div class="version-pill">
         <span class="version-dot"></span>
@@ -617,19 +789,28 @@
       </div>
     </header>
 
-    <section class="hero">
-      <div class="hero-badges">
-        <span class="badge highlight">Cross-Play Windows ↔ Linux</span>
-        <span class="badge">Online (Código de Sala) &amp; LAN</span>
-        <span class="badge auto">Auto-Update Integrado</span>
-      </div>
-      <h1>Sobreviva à Arena.<br />Derrube seus Amigos!</h1>
-      <p>
-        <strong>Platform Panic</strong> é um jogo multiplayer 3D caótico onde o chão some sob seus pés,
-        monstros com habilidades únicas caçam os sobreviventes e até bots entram na pancadaria.
-        Baixe uma única vez e receba todas as próximas atualizações automaticamente!
-      </p>
-    </section>
+    <div class="hero-banner">
+      <img class="hero-splash-bg" src="assets/splash.jpg" alt="Splash Art Platform Panic" onerror="this.style.display='none';" />
+      <div class="hero-scrim"></div>
+      <section class="hero">
+        <img class="hero-logo" src="assets/logo.png" alt="Platform Panic Logo" onerror="this.style.display='none';" />
+        <div class="hero-badges">
+          <span class="badge highlight">Cross-Play Windows ↔ Linux</span>
+          <span class="badge">Online (Código de Sala) &amp; LAN</span>
+          <span class="badge auto">Auto-Update Integrado</span>
+        </div>
+        <h1>Sobreviva à Arena. Derrube seus Amigos!</h1>
+        <p>
+          <strong>Platform Panic</strong> é um jogo multiplayer 3D caótico onde o chão some sob seus pés,
+          monstros com habilidades únicas caçam os sobreviventes e até bots entram na pancadaria.
+          Baixe uma única vez e receba todas as próximas atualizações automaticamente!
+        </p>
+        <div class="hero-cta-row">
+          <a class="hero-cta primary" href="#download">↓ Baixar Grátis Agora</a>
+          <a class="hero-cta secondary" href="#gameplay">▶ Ver Gameplay</a>
+        </div>
+      </section>
+    </div>
 
     <section id="download" class="download-card">
       <div class="download-header">
@@ -677,6 +858,23 @@
         <a href="https://github.com/panc0/Platform_Panic_Releases/releases" target="_blank" rel="noopener">
           Ver todas as versões no GitHub →
         </a>
+      </div>
+    </section>
+
+    <section id="gameplay" class="media-showcase">
+      <div class="media-head">
+        <h2>🎬 Gameplay em Ação</h2>
+        <button id="mute-toggle-btn" class="mute-toggle" type="button" style="display:none;">🔇 Ativar som</button>
+      </div>
+      <div id="video-frame" class="video-frame">
+        <video id="gameplay-video" autoplay muted loop playsinline controls poster="assets/splash.jpg">
+          <source src="assets/gameplay.mp4" type="video/mp4" />
+          <source src="assets/gameplay.webm" type="video/webm" />
+        </video>
+        <img id="video-fallback-img" class="fallback-poster" src="assets/splash.jpg" alt="Platform Panic Gameplay" style="display:none;" />
+        <div id="video-fallback-caption" class="video-fallback-caption" style="display:none;">
+          Arte Oficial • Vídeo de gameplay em breve!
+        </div>
       </div>
     </section>
 
@@ -793,6 +991,53 @@
     const REPO = 'panc0/Platform_Panic_Releases';
     const API_URL = `https://api.github.com/repos/${REPO}/releases/latest`;
     const RELEASES_PAGE = `https://github.com/${REPO}/releases`;
+    // Opcional: se preferir usar um vídeo no YouTube em vez de subir assets/gameplay.mp4,
+    // cole o link embed aqui (ex.: 'https://www.youtube.com/embed/SEU_ID_AQUI')
+    const YOUTUBE_EMBED_URL = '';
+
+    function setupGameplayVideo() {
+      const frame = document.getElementById('video-frame');
+      const video = document.getElementById('gameplay-video');
+      const fallbackImg = document.getElementById('video-fallback-img');
+      const fallbackCaption = document.getElementById('video-fallback-caption');
+      const muteBtn = document.getElementById('mute-toggle-btn');
+
+      if (YOUTUBE_EMBED_URL && YOUTUBE_EMBED_URL.trim().length > 0) {
+        video.style.display = 'none';
+        const iframe = document.createElement('iframe');
+        iframe.src = YOUTUBE_EMBED_URL.trim();
+        iframe.title = 'Platform Panic Gameplay';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        frame.appendChild(iframe);
+        return;
+      }
+
+      let failedSources = 0;
+      const sources = video.querySelectorAll('source');
+      const showFallback = () => {
+        video.style.display = 'none';
+        muteBtn.style.display = 'none';
+        fallbackImg.style.display = 'block';
+        fallbackCaption.style.display = 'inline-block';
+      };
+
+      sources.forEach(src => {
+        src.addEventListener('error', () => {
+          failedSources++;
+          if (failedSources >= sources.length) showFallback();
+        });
+      });
+
+      video.addEventListener('loadeddata', () => {
+        muteBtn.style.display = 'inline-block';
+      });
+
+      muteBtn.addEventListener('click', () => {
+        video.muted = !video.muted;
+        muteBtn.textContent = video.muted ? '🔇 Ativar som' : '🔊 Som ativo';
+      });
+    }
 
     function formatBytes(bytes) {
       if (!bytes || bytes <= 0) return '';
@@ -965,6 +1210,7 @@
     })();
 
     applyOSHighlight();
+    setupGameplayVideo();
     loadLatestRelease();
   </script>
 </body>
