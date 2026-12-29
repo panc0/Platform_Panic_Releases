@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Platform Panic — Download Oficial (Windows, Linux &amp; macOS)</title>
   <meta name="description" content="Baixe Platform Panic grátis para Windows, Linux e macOS! Jogo multiplayer party-survival 3D com cross-play online, Runies e Monties únicos, esteira infinita, batalha 4x4, bots IA, chat de voz, suporte a controle e atualizações automáticas." />
-  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="alternate icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -872,6 +873,54 @@
       color: #d5e1fa;
     }
 
+    .contact-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 24px 28px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(24, 34, 74, 0.9), rgba(44, 24, 88, 0.85));
+      border: 1px solid var(--border-bright);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .contact-info h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .contact-info p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.5;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--cyan), #4b8bff);
+      color: #071026;
+      font-weight: 800;
+      font-size: 14.5px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(56, 232, 255, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(56, 232, 255, 0.42);
+    }
+
     footer {
       margin-top: 64px;
       padding-top: 24px;
@@ -913,6 +962,7 @@
         <a href="#modos">Modos</a>
         <a href="#monties">Monties</a>
         <a href="#instalar">Instalar</a>
+        <a href="#contato">Contato</a>
       </nav>
       <div class="version-pill">
         <span class="version-dot"></span>
@@ -1065,7 +1115,7 @@
         <article class="feature-card">
           <span class="card-emoji">⚔️</span>
           <h3>Batalha de Times (4×4)</h3>
-          <p>Time Azul vs Time Vermelho com escolha de times pelo Host e preenchimento opcional de Bots IA! Atire energia com G, empurre inimigos com Dash, renasça em 10s e carregue seu Ultimate (Q) para disparar poderes aleatórios de Monties!</p>
+          <p>Time Azul vs Time Vermelho com trilha 8-bit animada, pilares de cobertura, Orbes de Cura e Ultimate, Double/Triple Kill, Hora do Caos (Ult 2×), Prorrogação em empates, Meta de Abates (15/25/40) e MVP no Pódio!</p>
         </article>
         <article class="feature-card">
           <span class="card-emoji">🔦</span>
@@ -1186,9 +1236,22 @@
       </div>
     </section>
 
+    <section id="contato" class="section">
+      <div class="contact-card">
+        <div class="contact-info">
+          <h3>💬 Fale com o Criador</h3>
+          <p>Dúvidas, sugestões de modos, feedback ou quer acompanhar outros projetos e artes? Acesse meu Linktree para entrar em contato!</p>
+        </div>
+        <a class="contact-btn" href="https://linktr.ee/artofjplacerda" target="_blank" rel="noopener noreferrer">
+          🌿 Linktree · @artofjplacerda
+        </a>
+      </div>
+    </section>
+
     <footer>
-      Feito com Godot Engine por <strong>JPLacerda</strong> ·
-      <a href="https://github.com/panc0/Platform_Panic_Releases/releases" target="_blank" rel="noopener">GitHub Releases</a>
+      Feito com Godot Engine por <a href="https://linktr.ee/artofjplacerda" target="_blank" rel="noopener noreferrer"><strong>JPLacerda</strong></a> ·
+      <a href="https://linktr.ee/artofjplacerda" target="_blank" rel="noopener noreferrer">Contato &amp; Redes (Linktree)</a> ·
+      <a href="https://github.com/panc0/Platform_Panic_Releases/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
     </footer>
   </div>
 
